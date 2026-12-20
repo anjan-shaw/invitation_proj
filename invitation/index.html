@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>It's Official — Placement Celebration at Horroze Restaurant · 20 Dec 2026</title>
+  <meta name="description" content="You're officially invited to my placement celebration at Horroze Restaurant, Haldia on Sunday, 20 December 2026 at 7:30 PM. Open your evening pass and RSVP." />
+  <meta name="theme-color" content="#0F0D0B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Subtle ambient grain & confetti canvas -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ENVELOPE / WAX SEAL ENTRANCE -->
+  <section id="envelope-overlay" class="envelope-overlay" aria-label="Open your placement invitation">
+    <div class="envelope-backdrop"></div>
+    <div class="envelope-stage">
+      <p class="mono-kicker">
+        <span class="dot-live" aria-hidden="true"></span>
+        OFFICIAL NOTIFICATION · REF #2026-PLACED
+      </p>
+
+      <div class="envelope-card" id="envelope-card">
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <div class="envelope-lining" aria-hidden="true"></div>
+
+        <div class="envelope-content">
+          <div class="envelope-meta">
+            <span>PRIORITY: CELEBRATION</span>
+            <span>20 · 12 · 2026</span>
+          </div>
+
+          <h1 class="envelope-title">
+            You’ve got an<br />
+            <em>offer</em> to celebrate.
+          </h1>
+          <p class="envelope-sub">
+            Finally, a message that isn’t “we regret to inform you.”<br />
+            Break the seal for your pass to <strong>Horroze Restaurant · 7:30 PM</strong>.
+          </p>
+
+          <button type="button" class="wax-seal" id="open-invite-btn" aria-label="Break wax seal and open invitation">
+            <span class="wax-seal__ring"></span>
+            <span class="wax-seal__inner">
+              <span class="wax-seal__top">OFFICIALLY</span>
+              <span class="wax-seal__word">PLACED</span>
+              <span class="wax-seal__bottom">TAP TO OPEN</span>
+            </span>
+          </button>
+
+          <p class="envelope-hint">Click the seal to unseal your evening pass</p>
+        </div>
+      </div>
+
+      <button type="button" class="skip-seal-btn" id="skip-seal-btn">Skip straight to invite →</button>
+    </div>
+  </section>
+
+  <!-- MAIN INVITATION SITE -->
+  <div id="invite-main" class="invite-main" aria-hidden="true">
+    <!-- Minimal sticky nav -->
+    <header class="site-header">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>HORROZE</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-date">20.12.26</span>
+      </a>
+      <nav class="header-actions" aria-label="Invitation actions">
+        <button type="button" class="nav-link-btn" id="open-personalize-btn">Personalize</button>
+        <a href="#rsvp" class="nav-cta">Accept Offer</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="hero section-pad">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img src="assets/harroj-night.jpg" alt="" />
+        </div>
+        <div class="container hero-container">
+          <div class="hero-copy reveal">
+            <div class="status-pill" id="live-status-pill">
+              <span class="dot-live" aria-hidden="true"></span>
+              <span id="live-status-text">TONIGHT · 7:30 PM AT HORROZE</span>
+            </div>
+
+            <h1 class="hero-title">
+              It’s Official.<br />
+              <span class="accent-italic">I Got Placed.</span>
+            </h1>
+
+            <p class="hero-lead" id="hero-lead-text">
+              The interviews are over, the offer is signed, and now it’s time to celebrate with the people who survived the chaos with me. First round of good times is on me at <strong>Horroze Restaurant</strong>, Haldia.
+            </p>
+
+            <div class="hero-company-badge hidden" id="hero-company-badge">
+              <span class="badge-label">NEXT CHAPTER</span>
+              <span class="badge-value" id="hero-company-value"></span>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE 3D PERFORATED GOLDEN TICKET -->
+          <div class="ticket-stage reveal" id="ticket-stage">
+            <div class="ticket" id="hero-ticket" role="region" aria-label="Official Placement Celebration Pass">
+              <div class="ticket__glare" aria-hidden="true"></div>
+
+              <div class="ticket__main">
+                <div class="ticket__top-row">
+                  <span class="ticket__eyebrow">EVENING PASS · FIRST EDITION</span>
+                  <span class="ticket__serial-top">NO. PL-2012-26</span>
+                </div>
+
+                <div class="ticket__title-wrap">
+                  <h2 class="ticket__title">The Placement<br /><span>Celebration</span></h2>
+                  <p class="ticket__tagline">Good food, loud laughs &amp; zero DSA questions.</p>
+
+                  <!-- Red ink stamp revealed after RSVP -->
+                  <div class="ticket__stamp hidden" id="ticket-stamp" aria-live="polite">
+                    <span id="ticket-stamp-label">ACCEPTED</span>
+                    <small id="ticket-stamp-name">GUEST</small>
+                  </div>
+                </div>
+
+                <div class="ticket__details-grid">
+                  <div class="ticket__detail">
+                    <span class="ticket__label">DATE</span>
+                    <span class="ticket__val">20 DEC 2026</span>
+                    <span class="ticket__sub" id="ticket-weekday">SUNDAY</span>
+                  </div>
+                  <div class="ticket__detail">
+                    <span class="ticket__label">TIME</span>
+                    <span class="ticket__val">7:30 PM</span>
+                    <span class="ticket__sub">ONWARDS</span>
+                  </div>
+                  <div class="ticket__detail">
+                    <span class="ticket__label">VENUE</span>
+                    <span class="ticket__val">HORROZE</span>
+                    <span class="ticket__sub" id="ticket-venue-sub">HALDIA · 721657</span>
+                  </div>
+                </div>
+
+                <div class="ticket__footer-row">
+                  <span id="ticket-host-line">HOSTED BY: <strong>ME (MY TREAT)</strong></span>
+                  <span>DRESS: <strong>SMART CASUAL</strong></span>
+                </div>
+              </div>
+
+              <!-- Perforated seam with circular notches -->
+              <div class="ticket__perforation" aria-hidden="true">
+                <span class="notch notch--top"></span>
+                <span class="perf-line"></span>
+                <span class="notch notch--bottom"></span>
+              </div>
+
+              <div class="ticket__stub">
+                <div class="stub__top">
+                  <span class="ticket__label">ADMIT</span>
+                  <span class="stub__admit">ONE<br />FRIEND</span>
+                </div>
+
+                <div class="stub__barcode" aria-hidden="true">
+                  <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="3" height="40" fill="currentColor"/>
+                    <rect x="8" y="2" width="1.5" height="40" fill="currentColor"/>
+                    <rect x="13" y="2" width="4" height="40" fill="currentColor"/>
+                    <rect x="21" y="2" width="1.5" height="40" fill="currentColor"/>
+                    <rect x="25" y="2" width="2" height="40" fill="currentColor"/>
+                    <rect x="31" y="2" width="5" height="40" fill="currentColor"/>
+                    <rect x="40" y="2" width="1.5" height="40" fill="currentColor"/>
+                    <rect x="45" y="2" width="3" height="40" fill="currentColor"/>
+                    <rect x="52" y="2" width="2" height="40" fill="currentColor"/>
+                    <rect x="57" y="2" width="4.5" height="40" fill="currentColor"/>
+                    <rect x="65" y="2" width="1.5" height="40" fill="currentColor"/>
+                    <rect x="70" y="2" width="3" height="40" fill="currentColor"/>
+                    <rect x="77" y="2" width="1.5" height="40" fill="currentColor"/>
+                    <rect x="82" y="2" width="4" height="40" fill="currentColor"/>
+                    <rect x="90" y="2" width="2" height="40" fill="currentColor"/>
+                    <rect x="96" y="2" width="3.5" height="40" fill="currentColor"/>
+                    <rect x="103" y="2" width="1.5" height="40" fill="currentColor"/>
+                    <rect x="108" y="2" width="4" height="40" fill="currentColor"/>
+                    <rect x="115" y="2" width="2.5" height="40" fill="currentColor"/>
+                  </svg>
+                  <span class="stub__code">20·12·2026·1930</span>
+                </div>
+
+                <a href="#rsvp" class="stub__btn" id="ticket-stamp-btn">Stamp Pass →</a>
+              </div>
+            </div>
+            <p class="ticket-hint">Move cursor over your pass — it tilts like foil.</p>
+          </div>
+
+          <!-- PRIMARY ACTION BUTTONS -->
+          <div class="hero-actions reveal">
+            <a href="#rsvp" class="btn btn--primary">
+              <span>Accept This Offer</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn--ghost" id="download-ics-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Add to Calendar</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="share-whatsapp-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>Share Invite</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COUNTDOWN STRIP -->
+      <section class="countdown-section" aria-label="Countdown to the celebration">
+        <div class="container">
+          <div class="countdown-bar reveal">
+            <div class="countdown-bar__label">
+              <span class="mono-tag">DOORS OPEN</span>
+              <p id="countdown-message">Counting down to 7:30 PM at Horroze Restaurant</p>
+            </div>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="time-unit hidden" id="cd-days-wrap">
+                <span class="time-val" id="cd-days">00</span>
+                <span class="time-lbl">DAYS</span>
+              </div>
+              <div class="time-unit">
+                <span class="time-val" id="cd-hours">00</span>
+                <span class="time-lbl">HRS</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-val" id="cd-mins">00</span>
+                <span class="time-lbl">MIN</span>
+              </div>
+              <span class="time-sep" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-val" id="cd-secs">00</span>
+                <span class="time-lbl">SEC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITORIAL MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>HORROZE RESTAURANT · 7:30 PM</span><i>★</i>
+          <span>HALDIA · 20 DEC 2026</span><i>★</i>
+          <span>ZERO TECHNICAL ROUNDS</span><i>★</i>
+          <span>OFFICIALLY PLACED</span><i>★</i>
+          <span>NO “5 MINS AWAY” EXCUSES</span><i>★</i>
+          <span>TREAT IS ON ME</span><i>★</i>
+          <span>HORROZE RESTAURANT · 7:30 PM</span><i>★</i>
+          <span>HALDIA · 20 DEC 2026</span><i>★</i>
+          <span>ZERO TECHNICAL ROUNDS</span><i>★</i>
+          <span>OFFICIALLY PLACED</span><i>★</i>
+          <span>NO “5 MINS AWAY” EXCUSES</span><i>★</i>
+          <span>TREAT IS ON ME</span><i>★</i>
+        </div>
+      </div>
+
+      <!-- AGENDA / TIMELINE SECTION -->
+      <section class="section-pad" id="agenda">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="mono-tag">THE RUN OF SHOW</span>
+            <h2 class="section-title">Evening <em>Agenda</em></h2>
+            <p class="section-sub">Strictly vibes. Zero HR panels. Tap any milestone to highlight the moment.</p>
+          </div>
+
+          <div class="agenda-list reveal" id="agenda-list">
+            <article class="agenda-item is-active" tabindex="0">
+              <div class="agenda-time">07:30 PM</div>
+              <div class="agenda-marker" aria-hidden="true"></div>
+              <div class="agenda-body">
+                <div class="agenda-top">
+                  <h3>Onboarding &amp; Arrivals</h3>
+                  <span class="agenda-chip">PHASE 01</span>
+                </div>
+                <p>Roll into Horroze Restaurant, claim your seat, and lock in your welcome drink before the table runs out of starters.</p>
+              </div>
+            </article>
+
+            <article class="agenda-item" tabindex="0">
+              <div class="agenda-time">08:00 PM</div>
+              <div class="agenda-marker" aria-hidden="true"></div>
+              <div class="agenda-body">
+                <div class="agenda-top">
+                  <h3>Toast to the Grind</h3>
+                  <span class="agenda-chip">PHASE 02</span>
+                </div>
+                <p>A quick raise-your-glass moment for all the sleepless prep, mock interviews, chai breaks, and group pep talks.</p>
+              </div>
+            </article>
+
+            <article class="agenda-item" tabindex="0">
+              <div class="agenda-time">08:30 PM</div>
+              <div class="agenda-marker" aria-hidden="true"></div>
+              <div class="agenda-body">
+                <div class="agenda-top">
+                  <h3>The Main Feast</h3>
+                  <span class="agenda-chip">PHASE 03</span>
+                </div>
+                <p>Good food on the table, full plates, and a strict ban on saying “actually, in my next interview…”</p>
+              </div>
+            </article>
+
+            <article class="agenda-item" tabindex="0">
+              <div class="agenda-time">09:30 PM</div>
+              <div class="agenda-marker" aria-hidden="true"></div>
+              <div class="agenda-body">
+                <div class="agenda-top">
+                  <h3>Photos &amp; Chaos</h3>
+                  <span class="agenda-chip">PHASE 04</span>
+                </div>
+                <p>Group pictures for the memories, roasting each other’s resume photos, and celebrating whatever comes next.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VENUE SECTION -->
+      <section class="section-pad venue-section" id="venue">
+        <div class="container">
+          <div class="venue-card reveal">
+            <div class="venue-media">
+              <img src="assets/harroj-night.jpg" alt="Warm evening table scene with clinking glasses and amber lights representing the celebration at Horroze Restaurant" class="venue-img" id="venue-img" />
+              <div class="venue-stamp">
+                <span>HORROZE</span>
+                <small>HALDIA · 20 DEC</small>
+              </div>
+            </div>
+
+            <div class="venue-info">
+              <span class="mono-tag">LOCATION &amp; DETAILS</span>
+              <h2 class="venue-title">Horroze Restaurant</h2>
+              <p class="venue-desc" id="venue-address-note">
+                CIPET, Balu Ghat City Center Road, Haldia, West Bengal 721657
+              </p>
+
+              <dl class="venue-specs">
+                <div>
+                  <dt>Date</dt>
+                  <dd><span id="venue-weekday">Sunday</span>, 20 December 2026</dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd>7:30 PM onwards</dd>
+                </div>
+                <div>
+                  <dt>Dress Code</dt>
+                  <dd>Smart Casual (leave the blazer home)</dd>
+                </div>
+                <div>
+                  <dt>Entry Fee</dt>
+                  <dd>Your presence &amp; a good story</dd>
+                </div>
+              </dl>
+
+              <div class="venue-actions">
+                <a href="https://www.google.com/maps/dir//Horroze+Restaurant,+Cipet,+Balu+Ghat+City+Center,+Road,+Haldia,+West+Bengal+721657/@22.0466868,88.0607232,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3a02f0bf5e0b613f:0xdb39a0c5025d52c4!2m2!1d88.0743907!2d22.0598845?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="maps-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Open Directions</span>
+                </a>
+                <button type="button" class="btn btn--ghost" id="copy-details-btn">
+                  <span>Copy Details</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYFUL TERMS & CONDITIONS -->
+      <section class="section-pad terms-section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="mono-tag">FINE PRINT</span>
+            <h2 class="section-title">Offer Letter <em>Clauses</em></h2>
+          </div>
+
+          <div class="terms-grid reveal">
+            <div class="term-card">
+              <span class="term-num">CLAUSE 01</span>
+              <h3>Punctuality Policy</h3>
+              <p>Texting “reaching in 5 mins” while still looking for your shoes is strictly frowned upon. Aim for 7:30 PM.</p>
+            </div>
+            <div class="term-card">
+              <span class="term-num">CLAUSE 02</span>
+              <h3>Zero Interview Talk</h3>
+              <p>No LeetCode, no system design, no “tell me about yourself.” Tonight is exclusively for laughs and good food.</p>
+            </div>
+            <div class="term-card">
+              <span class="term-num">CLAUSE 03</span>
+              <h3>The Real CTC</h3>
+              <p>My treat is on the table. The only CTC we’re calculating tonight is <strong>Cheers, Toasts &amp; Chaos</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE RSVP MEMO -->
+      <section class="section-pad rsvp-section" id="rsvp">
+        <div class="container">
+          <div class="rsvp-layout">
+            <div class="memo-card reveal">
+              <div class="memo-head">
+                <div>
+                  <span class="memo-kicker">RESPONSE FORM · REF #2026-PLACED</span>
+                  <h2 class="memo-title">Accept This <em>Offer</em></h2>
+                </div>
+                <div class="memo-badge">RSVP</div>
+              </div>
+
+              <form id="rsvp-form" class="memo-form" novalidate>
+                <div class="field">
+                  <label for="guest-name">Your Name</label>
+                  <input type="text" id="guest-name" name="name" placeholder="e.g., Arjun, Priya, Sam..." maxlength="40" required />
+                </div>
+
+                <fieldset class="field">
+                  <legend>Your Response</legend>
+                  <div class="response-options">
+                    <label class="resp-option">
+                      <input type="radio" name="status" value="in" checked />
+                      <span class="resp-box">
+                        <strong>Accept Offer</strong>
+                        <small>Count me in!</small>
+                      </span>
+                    </label>
+                    <label class="resp-option">
+                      <input type="radio" name="status" value="maybe" />
+                      <span class="resp-box">
+                        <strong>Counter-Offer</strong>
+                        <small>Maybe / slightly late</small>
+                      </span>
+                    </label>
+                    <label class="resp-option">
+                      <input type="radio" name="status" value="out" />
+                      <span class="resp-box">
+                        <strong>Decline</strong>
+                        <small>Will regret missing</small>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="guest-craving">Food Craving / Song Request <span class="opt">(optional)</span></label>
+                  <input type="text" id="guest-craving" name="craving" placeholder="Something to order or play?" maxlength="60" />
+                </div>
+
+                <div class="field">
+                  <label for="guest-note">Drop a Hype Note <span class="opt">(optional)</span></label>
+                  <textarea id="guest-note" name="note" rows="2" placeholder="Congrats, roast, or ETA..." maxlength="140"></textarea>
+                </div>
+
+                <button type="submit" class="memo-submit" id="rsvp-submit-btn">
+                  <span>Sign &amp; Stamp My Pass</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+              </form>
+
+              <!-- Confirmation state inside memo -->
+              <div class="memo-confirmed hidden" id="memo-confirmed">
+                <div class="confirmed-stamp" id="confirmed-stamp">ACCEPTED</div>
+                <h3 id="confirmed-title">Pass stamped &amp; sealed!</h3>
+                <p id="confirmed-desc">Can’t wait to see you at Horroze Restaurant at 7:30 PM on 20 Dec 2026.</p>
+                <div class="confirmed-actions">
+                  <button type="button" class="btn btn--dark" id="download-pass-png-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Download My Pass (PNG)</span>
+                  </button>
+                  <button type="button" class="btn btn--outline-dark" id="edit-rsvp-btn">Update Response</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Crew Wall (saved locally on this device) -->
+            <aside class="crew-panel reveal" aria-label="Guest responses">
+              <div class="crew-head">
+                <div>
+                  <span class="mono-tag">GUEST LEDGER</span>
+                  <h3 class="crew-title">The Crew List</h3>
+                </div>
+                <span class="crew-count" id="crew-count">0 IN</span>
+              </div>
+              <p class="crew-note">Responses saved on this browser. Download your stamped pass PNG and drop it in the group chat!</p>
+
+              <ul class="crew-list" id="crew-list"></ul>
+
+              <div class="crew-empty" id="crew-empty">
+                <span class="empty-icon" aria-hidden="true">✦</span>
+                <p>No names on the ledger yet.<br />Be the first to stamp your pass!</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-heading">See you at <em>Horroze Restaurant</em> at 7:30 PM.</p>
+          <p class="footer-meta">Sunday, 20 December 2026 · CIPET, Balu Ghat City Center Road, Haldia</p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-btn" id="replay-envelope-btn">Replay Seal</button>
+          <button type="button" class="footer-btn" id="footer-personalize-btn">Personalize Link</button>
+          <button type="button" class="footer-btn footer-btn--accent" id="footer-share-btn">Share on WhatsApp</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PERSONALIZE MODAL -->
+  <div id="personalize-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="personalize-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="mono-tag">OPTIONAL HOST SETUP</span>
+          <h2 id="personalize-title">Personalize Your Invite</h2>
+        </div>
+        <button type="button" class="modal-close" id="close-personalize-btn" aria-label="Close modal">×</button>
+      </div>
+      <p class="modal-sub">Add your name, company, or a custom address note. Everything is saved right in the shareable link — no server needed.</p>
+
+      <form id="personalize-form" class="modal-form">
+        <div class="field-dark">
+          <label for="host-name-input">Your Name</label>
+          <input type="text" id="host-name-input" placeholder="Leave blank for &quot;Me&quot;" maxlength="36" />
+        </div>
+        <div class="field-dark">
+          <label for="company-input">Company / Role (optional)</label>
+          <input type="text" id="company-input" placeholder="e.g., Software Engineer @ Acme" maxlength="55" />
+        </div>
+        <div class="field-dark">
+          <label for="map-input">Custom Address or Maps URL (optional)</label>
+          <input type="text" id="map-input" placeholder="Paste Google Maps link or street area" maxlength="200" />
+        </div>
+        <div class="field-dark">
+          <label for="custom-note-input">Personal Message (optional)</label>
+          <textarea id="custom-note-input" rows="2" placeholder="Write a quick note for your friends..." maxlength="180"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn--primary">Apply &amp; Copy Link</button>
+          <button type="button" class="btn btn--ghost" id="reset-personalize-btn">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden canvas for generating downloadable PNG evening pass -->
+  <canvas id="pass-export-canvas" width="1200" height="630" class="hidden" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
